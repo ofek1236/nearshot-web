@@ -14,7 +14,9 @@ $env:EXPO_PUBLIC_SUPABASE_URL="https://afxuqasezqihdkjqhqjz.supabase.co"; $env:E
 ```
 
 Then copy everything in `nearshot/dist` into this folder, replacing the old `_expo` and `assets` folders, and copy `nearshot/site/privacy.html` here.
+**Don't replace `index.html`:** ours sends iPhones to the App Store. Only change the `game.src` file name in it to the new one from `dist/index.html`.
 Keep `CNAME`, `.nojekyll` and this README. Commit and push; the site updates in about a minute.
 
+- iPhones that open the site go to the App Store. `https://nearshot.tomatotomatogames.com/?web` opens the web game on an iPhone too.
 - `CNAME` tells GitHub Pages to serve this repo at the subdomain.
 - `.nojekyll` stops GitHub Pages from skipping the `_expo` folder, which holds the game code.

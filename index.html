@@ -5,6 +5,11 @@
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <title>Nearshot</title>
+    <!-- iPhones go to the App Store, except on links with ?web. Everyone else plays here. Keep this when updating the game (see README). -->
+    <meta name="apple-itunes-app" content="app-id=6851804507" />
+    <script>
+      var toAppStore = /iPhone|iPod/.test(navigator.userAgent) && !/[?&]web\b/.test(location.search);
+    </script>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
       /* These styles make the body full-height */
@@ -30,6 +35,21 @@
     <noscript> You need to enable JavaScript to run this app. </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"></div>
-  <script src="/_expo/static/js/web/index-4c78969efaf9295391fef540ae232096.js" defer></script>
+  <script>
+    // On an iPhone being sent to the App Store, don't start the game: that would create a player. Show links in case they come back.
+    if (toAppStore) {
+      document.getElementById('root').innerHTML =
+        '<div style="margin:auto;padding:24px;text-align:center;font:17px/1.5 -apple-system,sans-serif;color:#1c1a17">' +
+        '<p style="font-size:30px;font-weight:800;letter-spacing:4px;margin:0 0 24px">NEARSHOT</p>' +
+        '<a href="https://apps.apple.com/app/id6851804507" style="display:block;padding:16px 28px;border-radius:16px;background:#e5533d;color:#fff;font-weight:700;text-decoration:none">Get it on the App Store</a>' +
+        '<p style="margin:20px 0 0"><a href="/?web" style="color:#756b5e">Or play in your browser</a></p></div>';
+      document.body.style.background = '#F4EFE6';
+      location.replace('https://apps.apple.com/app/id6851804507');
+    } else {
+      var game = document.createElement('script');
+      game.src = '/_expo/static/js/web/index-4c78969efaf9295391fef540ae232096.js';
+      document.body.appendChild(game);
+    }
+  </script>
 </body>
 </html>
