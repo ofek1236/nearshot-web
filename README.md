@@ -13,7 +13,7 @@ npm ci
 $env:EXPO_PUBLIC_SUPABASE_URL="https://afxuqasezqihdkjqhqjz.supabase.co"; $env:EXPO_PUBLIC_SUPABASE_KEY="sb_publishable_5BMBNoeXTNorwo_0MwWcug_h6tOmdjN"; npx expo export -p web
 ```
 
-Then copy everything in `nearshot/dist` into this folder, replacing the old `_expo` and `assets` folders, and copy `nearshot/site/privacy.html` here.
+Then copy everything in `nearshot/dist` into this folder, replacing the old `_expo` and `assets` folders. **Don’t replace `index.html`:** ours sends iPhones to the App Store; only change its `game.src` file name to the new one from `dist/index.html`. Don’t replace `privacy.html`: it forwards to the official privacy page.
 Keep `firebase.json`, `.firebaserc`, `.gitignore` and this README. Commit and push, then publish from this folder. **Pushing alone doesn't update the site:**
 
 ```
